@@ -1,0 +1,34 @@
+{
+  "scene1_hook.mp3": {
+    "seconds": 10.848,
+    "frames_30fps": 326
+  },
+  "scene2_intro.mp3": {
+    "seconds": 10.488,
+    "frames_30fps": 315
+  },
+  "scene3_layer1.mp3": {
+    "seconds": 15.072,
+    "frames_30fps": 453
+  },
+  "scene4_layer2.mp3": {
+    "seconds": 10.536,
+    "frames_30fps": 317
+  },
+  "scene4_alert.mp3": {
+    "seconds": 6.264,
+    "frames_30fps": 188
+  },
+  "scene5_layer3.mp3": {
+    "seconds": 14.688,
+    "frames_30fps": 441
+  },
+  "scene6_momo.mp3": {
+    "seconds": 10.944,
+    "frames_30fps": 329
+  },
+  "scene7_outro.mp3": {
+    "seconds": 10.536,
+    "frames_30fps": 317
+  }
+}

@@ -2,64 +2,47 @@
 
 import { Player } from "@remotion/player";
 import type { NextPage } from "next";
-import { useMemo, useState } from "react";
-import { z } from "zod";
 import {
-  CompositionProps,
-  defaultMyCompProps,
   DURATION_IN_FRAMES,
   VIDEO_FPS,
   VIDEO_HEIGHT,
   VIDEO_WIDTH,
 } from "../../types/constants";
-import { RenderControls } from "../components/RenderControls";
-import { Spacing } from "../components/Spacing";
-import { Tips } from "../components/Tips";
-import { Main } from "../remotion/MyComp/Main";
+import { KinShieldPromo } from "../remotion/KinShieldPromo/KinShieldPromo";
 
 const Home: NextPage = () => {
-  const [text, setText] = useState<string>(defaultMyCompProps.title);
-
-  const inputProps: z.infer<typeof CompositionProps> = useMemo(() => {
-    return {
-      title: text,
-    };
-  }, [text]);
-
   return (
-    <div>
-      <div className="max-w-screen-md m-auto mb-5 px-4">
-        <div className="overflow-hidden rounded-geist shadow-[0_0_200px_rgba(0,0,0,0.15)] mb-10 mt-16">
+    <main className="min-h-screen bg-[#F8FAFC] flex flex-col items-center justify-center px-6 py-10">
+      <div className="w-full max-w-5xl">
+        <div className="flex items-center justify-between mb-4">
+          <div>
+            <p className="text-xs font-bold tracking-widest uppercase text-[#D82D8B]">
+              MoMo TechDay 2026 · IUH 18ATT (TD26-AQSHVD)
+            </p>
+            <h1 className="text-2xl font-extrabold text-[#0F172A]">
+              KinShield — Video Quảng Bá Chính Thức (Full HD 1080p)
+            </h1>
+          </div>
+          <span className="text-sm font-semibold text-[#64748B]">
+            1920 × 1080 · 30 fps · ~94 giây
+          </span>
+        </div>
+
+        <div className="overflow-hidden rounded-2xl shadow-2xl border border-[#E2E8F0] bg-black">
           <Player
-            component={Main}
-            inputProps={inputProps}
+            component={KinShieldPromo}
             durationInFrames={DURATION_IN_FRAMES}
             fps={VIDEO_FPS}
             compositionHeight={VIDEO_HEIGHT}
             compositionWidth={VIDEO_WIDTH}
-            style={{
-              // Can't use tailwind class for width since player's default styles take presedence over tailwind's,
-              // but not over inline styles
-              width: "100%",
-            }}
+            style={{ width: "100%" }}
             controls
             autoPlay
             loop
-            initiallyMuted
           />
         </div>
-        <RenderControls
-          text={text}
-          setText={setText}
-          inputProps={inputProps}
-        ></RenderControls>
-        <Spacing></Spacing>
-        <Spacing></Spacing>
-        <Spacing></Spacing>
-        <Spacing></Spacing>
-        <Tips></Tips>
       </div>
-    </div>
+    </main>
   );
 };
 
