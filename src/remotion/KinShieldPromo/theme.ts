@@ -35,13 +35,13 @@ export const PROMO_HEIGHT = 1080;
 export const TRANSITION_FRAMES = 15;
 
 export const SCENE_DURATIONS = {
-  scene1Hook: 90,
-  scene2Intro: 75,
-  scene3Layer1: 390,
-  scene4Layer2: 435,
-  scene5Layer3: 385,
+  scene1Hook: 162,
+  scene2Intro: 148,
+  scene3Layer1: 382,
+  scene4Layer2: 432,
+  scene5Layer3: 380,
   scene6MoMo: 60,
-  scene7Outro: 275,
+  scene7Outro: 270,
 } as const;
 
 export const PROMO_TOTAL_FRAMES =

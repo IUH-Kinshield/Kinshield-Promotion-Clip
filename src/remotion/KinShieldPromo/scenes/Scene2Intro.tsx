@@ -75,7 +75,10 @@ export const Scene2Intro: React.FC = () => {
         }}
       />
 
-      {/* Alert SFX */}
+      {/* Voiceover + Safe Chime SFX */}
+      <Sequence from={4}>
+        <Audio src={staticFile("audio/scene2_intro.mp3")} volume={1} />
+      </Sequence>
       <Sequence from={8}>
         <Audio src={staticFile("audio/sfx_safe.wav")} volume={0.32} />
       </Sequence>

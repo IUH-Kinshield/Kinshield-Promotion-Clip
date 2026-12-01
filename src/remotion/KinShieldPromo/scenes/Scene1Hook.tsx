@@ -83,7 +83,10 @@ export const Scene1Hook: React.FC = () => {
         }}
       />
 
-      {/* Alert SFX */}
+      {/* Voiceover + Alert SFX */}
+      <Sequence from={4}>
+        <Audio src={staticFile("audio/scene1_hook.mp3")} volume={1} />
+      </Sequence>
       <Sequence from={48}>
         <Audio src={staticFile("audio/sfx_alert.wav")} volume={0.35} />
       </Sequence>
