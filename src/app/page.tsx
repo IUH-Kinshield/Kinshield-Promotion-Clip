@@ -24,7 +24,7 @@ const Home: NextPage = () => {
             </h1>
           </div>
           <span className="text-sm font-semibold text-[#64748B]">
-            1920 × 1080 · 30 fps · ~94 giây
+            {`${VIDEO_WIDTH} × ${VIDEO_HEIGHT} · ${VIDEO_FPS} fps · ~${Math.ceil(DURATION_IN_FRAMES / VIDEO_FPS)} giây`}
           </span>
         </div>
 
