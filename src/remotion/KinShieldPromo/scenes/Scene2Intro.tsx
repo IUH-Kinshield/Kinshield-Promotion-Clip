@@ -11,29 +11,26 @@ import {
   useVideoConfig,
 } from "remotion";
 import { COLORS, FONT_FAMILY } from "../theme";
-import { SectionPill, SubtitleBar, TopBrandBar } from "../components/SharedUI";
+import { SectionPill, TopBrandBar } from "../components/SharedUI";
 
 const LAYERS = [
   {
     num: "LỚP 1",
     title: "X-Ray & ChatGuard",
-    desc: "Lọc Zalo/SMS <50ms · Soi Bill giả & VietQR <2s",
     img: "assets/layer-xray.jpg",
-    delay: 118,
+    delay: 30,
   },
   {
     num: "LỚP 2",
     title: "Voice AI Can Thiệp",
-    desc: "Chấm điểm đe dọa · Tự cất giọng Việt nhắc dừng",
     img: "assets/layer-voice.jpg",
-    delay: 146,
+    delay: 40,
   },
   {
     num: "LỚP 3",
     title: "Đồng duyệt 180 giây",
-    desc: "Khóa tiền trên Server · Quá 3 phút tự hủy an toàn",
     img: "assets/layer-cosign.jpg",
-    delay: 174,
+    delay: 50,
   },
 ];
 
@@ -48,7 +45,7 @@ export const Scene2Intro: React.FC = () => {
   });
 
   const titleProg = spring({
-    frame: Math.max(0, frame - 26),
+    frame: Math.max(0, frame - 12),
     fps,
     config: { damping: 18, stiffness: 150 },
   });
@@ -78,10 +75,7 @@ export const Scene2Intro: React.FC = () => {
         }}
       />
 
-      {/* Audio */}
-      <Sequence from={6}>
-        <Audio src={staticFile("audio/scene2_intro.mp3")} volume={1} />
-      </Sequence>
+      {/* Alert SFX */}
       <Sequence from={8}>
         <Audio src={staticFile("audio/sfx_safe.wav")} volume={0.32} />
       </Sequence>
@@ -239,36 +233,12 @@ export const Scene2Intro: React.FC = () => {
                   >
                     {layer.title}
                   </span>
-                  <span
-                    style={{
-                      fontSize: 20,
-                      color: COLORS.slate,
-                      lineHeight: 1.35,
-                    }}
-                  >
-                    {layer.desc}
-                  </span>
                 </div>
               </div>
             );
           })}
         </div>
       </div>
-
-      <SubtitleBar
-        lines={[
-          {
-            start: 8,
-            end: 175,
-            text: "Đó là lý do KinShield ra đời — Tấm khiên gia đình phòng thủ 3 lớp,",
-          },
-          {
-            start: 176,
-            end: 330,
-            text: "bảo vệ cha mẹ từ tin nhắn đầu tiên đến phút chót chuyển tiền.",
-          },
-        ]}
-      />
     </AbsoluteFill>
   );
 };

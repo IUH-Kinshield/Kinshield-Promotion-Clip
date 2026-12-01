@@ -2,7 +2,6 @@ import React from "react";
 import { Audio } from "@remotion/media";
 import {
   AbsoluteFill,
-  Easing,
   Img,
   Sequence,
   interpolate,
@@ -13,13 +12,6 @@ import {
 } from "remotion";
 import { COLORS, FONT_FAMILY } from "../theme";
 import { PhoneFrame, SectionPill, SubtitleBar, TopBrandBar } from "../components/SharedUI";
-
-const BENCHMARKS = [
-  { label: "Giải mã VietQR (Offline)", time: "0.03s", pct: 12, delay: 90 },
-  { label: "Lọc Zalo / SMS (Tầng 1 cục bộ)", time: "0.05s", pct: 18, delay: 115 },
-  { label: "Soi Link giả & Tên miền", time: "0.65s", pct: 48, delay: 140 },
-  { label: "Pháp y Bill ELA + Claude AI", time: "1.80s", pct: 92, delay: 165 },
-];
 
 export const Scene3Layer1: React.FC = () => {
   const frame = useCurrentFrame();
@@ -73,7 +65,7 @@ export const Scene3Layer1: React.FC = () => {
           gap: 72,
         }}
       >
-        {/* LEFT COLUMN: Story + Speed Bars + Privacy Guarantee */}
+        {/* LEFT COLUMN: Story + Detection Types + Privacy Guarantee */}
         <div
           style={{
             flex: 1.15,
@@ -103,72 +95,34 @@ export const Scene3Layer1: React.FC = () => {
             Soi ảnh Bill giả <span style={{ color: COLORS.pink }}>&lt;2 giây</span>
           </h2>
 
-          {/* Speed Benchmark Card */}
+          {/* Detection Types */}
           <div
             style={{
               backgroundColor: COLORS.white,
               border: `1.5px solid ${COLORS.border}`,
               borderRadius: 26,
-              padding: "28px 32px",
+              padding: "22px 26px",
               display: "flex",
-              flexDirection: "column",
-              gap: 20,
+              flexWrap: "wrap",
+              gap: 12,
               boxShadow: "0 14px 36px rgba(15,23,42,0.05)",
             }}
           >
-            <div
-              style={{
-                fontSize: 18,
-                fontWeight: 800,
-                color: COLORS.muted,
-                letterSpacing: "0.06em",
-              }}
-            >
-              TỐC ĐỘ PHẢN HỒI THỰC TẾ
-            </div>
-            {BENCHMARKS.map((b, idx) => {
-              const w = interpolate(frame, [b.delay, b.delay + 34], [0, b.pct], {
-                extrapolateLeft: "clamp",
-                extrapolateRight: "clamp",
-                easing: Easing.out(Easing.cubic),
-              });
-              return (
-                <div key={b.label} style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      fontSize: 22,
-                      fontWeight: 700,
-                      color: COLORS.navy,
-                    }}
-                  >
-                    <span>{b.label}</span>
-                    <span style={{ color: idx === 3 ? COLORS.pinkDark : COLORS.pink }}>
-                      {b.time}
-                    </span>
-                  </div>
-                  <div
-                    style={{
-                      width: "100%",
-                      height: 16,
-                      borderRadius: 999,
-                      backgroundColor: COLORS.surface,
-                      overflow: "hidden",
-                    }}
-                  >
-                    <div
-                      style={{
-                        width: `${w}%`,
-                        height: "100%",
-                        borderRadius: 999,
-                        backgroundColor: idx === 3 ? COLORS.pinkDark : COLORS.pink,
-                      }}
-                    />
-                  </div>
-                </div>
-              );
-            })}
+            {["Zalo / SMS", "Hóa đơn", "VietQR"].map((item) => (
+              <span
+                key={item}
+                style={{
+                  padding: "10px 16px",
+                  borderRadius: 999,
+                  backgroundColor: COLORS.pinkSoft,
+                  color: COLORS.pinkDark,
+                  fontSize: 20,
+                  fontWeight: 700,
+                }}
+              >
+                {item}
+              </span>
+            ))}
           </div>
 
           {/* Privacy Badge */}
@@ -185,10 +139,7 @@ export const Scene3Layer1: React.FC = () => {
             }}
           >
             <div>
-              <div style={{ fontSize: 24, fontWeight: 800, color: COLORS.pinkPill }}>
-                90%+ tin nhắn dừng ngay ở Tầng 1 trên điện thoại
-              </div>
-              <div style={{ fontSize: 20, color: "#CBD5E1", marginTop: 4 }}>
+              <div style={{ fontSize: 22, fontWeight: 700, color: COLORS.pinkPill }}>
                 Hội thoại gia đình bình thường không bao giờ gửi lên máy chủ.
               </div>
             </div>

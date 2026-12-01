@@ -17,7 +17,7 @@ export const Scene5Layer3: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  // Timeline inside Scene 5 (475 frames):
+  // Timeline inside Scene 5 (450 frames):
   // 0-75: Bác Nam taps Transfer 20.000.000 đ -> Server locks 180s
   // 75-150: Signal pulse travels from Parent phone -> Child phone
   // 150-260: Child phone shows CHẶN NGAY / DUYỆT while 180s counts down
@@ -90,7 +90,7 @@ export const Scene5Layer3: React.FC = () => {
           gap: 18,
         }}
       >
-        <SectionPill label="LỚP 3 · ĐỒNG DUYỆT GIA ĐÌNH 180 GIÂY (FAIL-SAFE)" delay={0} />
+        <SectionPill label="LỚP 3 · ĐỒNG DUYỆT GIA ĐÌNH 180 GIÂY" delay={0} />
 
         <h2
           style={{
@@ -102,7 +102,7 @@ export const Scene5Layer3: React.FC = () => {
             letterSpacing: "-0.02em",
           }}
         >
-          Khóa cứng <span style={{ color: COLORS.pink }}>20.000.000 đ</span> trên Server — Con chặn chỉ 1 chạm
+          Tạm giữ <span style={{ color: COLORS.pink }}>20.000.000 đ</span> — gia đình xác minh, chặn một chạm
         </h2>
 
         {/* DUAL PHONES + CENTER SIGNAL BRIDGE */}
@@ -277,7 +277,7 @@ export const Scene5Layer3: React.FC = () => {
                 </div>
               )}
 
-              {/* Bottom Fail-safe note inside parent phone */}
+              {/* Safe timeout */}
               <div
                 style={{
                   backgroundColor: COLORS.navy,
@@ -289,7 +289,7 @@ export const Scene5Layer3: React.FC = () => {
                   textAlign: "center",
                 }}
               >
-                Mặc định Fail-Safe: Quá 180s → Tự hủy an toàn
+                Quá 180 giây: lệnh tự hủy an toàn
               </div>
             </div>
           </PhoneFrame>
@@ -323,7 +323,7 @@ export const Scene5Layer3: React.FC = () => {
                   letterSpacing: "0.06em",
                 }}
               >
-                KINSHIELD SERVER
+                LỆNH CHUYỂN
               </div>
               <div
                 style={{
@@ -333,7 +333,7 @@ export const Scene5Layer3: React.FC = () => {
                   marginTop: 6,
                 }}
               >
-                {blocked ? "Lệnh đã hủy ✓" : "Khóa Redis 180s"}
+                {blocked ? "Lệnh đã hủy ✓" : "Đang giữ lệnh 180 giây"}
               </div>
               <div
                 style={{
@@ -342,9 +342,7 @@ export const Scene5Layer3: React.FC = () => {
                   marginTop: 4,
                 }}
               >
-                {blocked
-                  ? "Ngăn trừ tiền 100% ở phía máy chủ"
-                  : "Gửi cảnh báo realtime sang máy Con"}
+                {blocked ? "Cảnh báo đã gửi tới người thân" : "Chờ xác minh từ người thân"}
               </div>
             </div>
 
@@ -369,24 +367,6 @@ export const Scene5Layer3: React.FC = () => {
               />
             </div>
 
-            {/* Fail-Safe Rule Pill */}
-            <div
-              style={{
-                backgroundColor: COLORS.white,
-                border: `1.5px solid ${COLORS.border}`,
-                borderRadius: 18,
-                padding: "14px 18px",
-                textAlign: "center",
-                fontSize: 17,
-                fontWeight: 600,
-                color: COLORS.slate,
-                lineHeight: 1.4,
-              }}
-            >
-              <strong style={{ color: COLORS.navy }}>2/3 nhánh giữ tiền:</strong>
-              <br />
-              Con bấm Chặn HOẶC Quá 180s con bận đều tự hủy!
-            </div>
           </div>
 
           {/* RIGHT PHONE: MÁY CON GÁI LAN */}
@@ -568,7 +548,7 @@ export const Scene5Layer3: React.FC = () => {
           },
           {
             start: 236,
-            end: 465,
+            end: 449,
             text: "Nếu quá 3 phút con bận hay mất mạng, hệ thống mặc định tự động hủy an toàn (Fail-Safe).",
           },
         ]}

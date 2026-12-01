@@ -2,7 +2,6 @@ import React from "react";
 import { Audio } from "@remotion/media";
 import {
   AbsoluteFill,
-  Easing,
   Img,
   Sequence,
   interpolate,
@@ -12,42 +11,32 @@ import {
   useVideoConfig,
 } from "remotion";
 import { COLORS, FONT_FAMILY } from "../theme";
-import { SectionPill, SubtitleBar, TopBrandBar } from "../components/SharedUI";
+import { SectionPill, TopBrandBar } from "../components/SharedUI";
 
 const SCAMS = [
   {
     img: "assets/scenario-police.jpg",
     tag: "GIẢ CÔNG AN · VNEID",
     title: "“Dính án rửa tiền — chuyển tiền xác minh ngay!”",
-    delay: 68,
+    delay: 12,
   },
   {
     img: "assets/scenario-bill.jpg",
     tag: "BILL CHUYỂN KHOẢN GIẢ",
     title: "“Gửi nhầm 20 triệu — bấm link hoàn lại gấp!”",
-    delay: 112,
+    delay: 30,
   },
   {
     img: "assets/scenario-deepvoice.jpg",
     tag: "DEEPVOICE NGƯỜI THÂN",
     title: "“Bố ơi con gặp nạn — chuyển tiền cấp cứu!”",
-    delay: 156,
+    delay: 48,
   },
 ];
 
 export const Scene1Hook: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-
-  // Animated 18.900 counter
-  const statVal = Math.round(
-    interpolate(frame, [24, 110], [0, 18900], {
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
-      easing: Easing.out(Easing.cubic),
-    }),
-  );
-  const formattedStat = statVal.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 
   const titleProg = spring({
     frame: Math.max(0, frame - 10),
@@ -94,11 +83,8 @@ export const Scene1Hook: React.FC = () => {
         }}
       />
 
-      {/* Voiceover + Alert SFX */}
-      <Sequence from={8}>
-        <Audio src={staticFile("audio/scene1_hook.mp3")} volume={1} />
-      </Sequence>
-      <Sequence from={68}>
+      {/* Alert SFX */}
+      <Sequence from={48}>
         <Audio src={staticFile("audio/sfx_alert.wav")} volume={0.35} />
       </Sequence>
 
@@ -114,7 +100,7 @@ export const Scene1Hook: React.FC = () => {
           gap: 72,
         }}
       >
-        {/* LEFT: Big Headline + Stats */}
+        {/* LEFT: Headline */}
         <div
           style={{
             flex: 1.15,
@@ -144,80 +130,6 @@ export const Scene1Hook: React.FC = () => {
             mất sạch tiền tiết kiệm
           </h1>
 
-          {/* Hero Stat Card */}
-          <div
-            style={{
-              marginTop: 8,
-              backgroundColor: "rgba(255,255,255,0.05)",
-              border: "1.5px solid rgba(190,18,60,0.55)",
-              borderRadius: 28,
-              padding: "30px 36px",
-              display: "flex",
-              alignItems: "baseline",
-              gap: 24,
-            }}
-          >
-            <div
-              style={{
-                fontSize: 82,
-                fontWeight: 800,
-                color: "#FB7185",
-                letterSpacing: "-0.03em",
-                lineHeight: 1,
-                fontVariantNumeric: "tabular-nums",
-              }}
-            >
-              {formattedStat}
-            </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-              <span style={{ fontSize: 32, fontWeight: 700, color: COLORS.white }}>
-                tỷ đồng / năm
-              </span>
-              <span style={{ fontSize: 22, color: "#94A3B8" }}>
-                Thiệt hại lừa đảo trực tuyến (NCA 2024)
-              </span>
-            </div>
-          </div>
-
-          {/* 2 Secondary Mini Stats */}
-          <div style={{ display: "flex", gap: 24 }}>
-            {[
-              { num: "1 / 220", desc: "Người dùng VN từng bị lừa" },
-              { num: "< 3 phút", desc: "Từ cuộc gọi đe dọa đến mất tiền" },
-            ].map((item, idx) => {
-              const p = spring({
-                frame: Math.max(0, frame - (48 + idx * 18)),
-                fps,
-                config: { damping: 18, stiffness: 150 },
-              });
-              return (
-                <div
-                  key={item.num}
-                  style={{
-                    flex: 1,
-                    backgroundColor: "rgba(255,255,255,0.04)",
-                    border: "1px solid rgba(148,163,184,0.22)",
-                    borderRadius: 22,
-                    padding: "22px 26px",
-                    opacity: interpolate(p, [0, 1], [0, 1]),
-                    translate: `0px ${interpolate(p, [0, 1], [24, 0])}px`,
-                  }}
-                >
-                  <div
-                    style={{
-                      fontSize: 40,
-                      fontWeight: 800,
-                      color: COLORS.white,
-                      marginBottom: 4,
-                    }}
-                  >
-                    {item.num}
-                  </div>
-                  <div style={{ fontSize: 21, color: "#CBD5E1" }}>{item.desc}</div>
-                </div>
-              );
-            })}
-          </div>
         </div>
 
         {/* RIGHT: 3 Incoming Scam Alerts */}
@@ -288,22 +200,6 @@ export const Scene1Hook: React.FC = () => {
           })}
         </div>
       </div>
-
-      <SubtitleBar
-        dark
-        lines={[
-          {
-            start: 10,
-            end: 195,
-            text: "Tại Việt Nam, kẻ gian chỉ cần chưa đầy 3 phút để thao túng tâm lý người lớn tuổi,",
-          },
-          {
-            start: 196,
-            end: 340,
-            text: "gây thiệt hại hơn 18.900 tỷ đồng mỗi năm.",
-          },
-        ]}
-      />
     </AbsoluteFill>
   );
 };

@@ -30,18 +30,18 @@ export const PROMO_FPS = 30;
 export const PROMO_WIDTH = 1920;
 export const PROMO_HEIGHT = 1080;
 
-// Exact scene durations synced to generated Vietnamese TTS narration (durations.json)
+// Scene durations for the existing-media cut
 // Total TransitionSeries overlap = 6 transitions * 15 frames = 90 frames
 export const TRANSITION_FRAMES = 15;
 
 export const SCENE_DURATIONS = {
-  scene1Hook: 350, // audio 326f (10.85s) + breathing room
-  scene2Intro: 340, // audio 315f (10.49s) + breathing room
-  scene3Layer1: 480, // audio 453f (15.07s) + breathing room
-  scene4Layer2: 540, // narrator 317f + pause 15f + in-app alert 188f = 520f + 20f
-  scene5Layer3: 475, // audio 441f (14.69s) + breathing room
-  scene6MoMo: 355, // audio 329f (10.94s) + breathing room
-  scene7Outro: 360, // audio 317f (10.54s) + clean ending hold
+  scene1Hook: 90,
+  scene2Intro: 75,
+  scene3Layer1: 465,
+  scene4Layer2: 525,
+  scene5Layer3: 450,
+  scene6MoMo: 60,
+  scene7Outro: 180,
 } as const;
 
 export const PROMO_TOTAL_FRAMES =
@@ -52,4 +52,8 @@ export const PROMO_TOTAL_FRAMES =
   SCENE_DURATIONS.scene5Layer3 +
   SCENE_DURATIONS.scene6MoMo +
   SCENE_DURATIONS.scene7Outro -
-  6 * TRANSITION_FRAMES; // 2810 frames (~93.67s)
+  6 * TRANSITION_FRAMES;
+
+if (PROMO_TOTAL_FRAMES >= 60 * PROMO_FPS) {
+  throw new Error("KinShieldPromo must be shorter than 60 seconds.");
+}

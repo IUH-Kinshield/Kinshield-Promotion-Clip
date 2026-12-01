@@ -72,7 +72,7 @@ export const Scene7Outro: React.FC = () => {
         }}
       />
 
-      <Sequence from={6}>
+      <Sequence from={6} durationInFrames={174}>
         <Audio src={staticFile("audio/scene7_outro.mp3")} volume={1} />
       </Sequence>
       <Sequence from={18}>
@@ -143,7 +143,7 @@ export const Scene7Outro: React.FC = () => {
           </div>
         </div>
 
-        {/* Metadata Pills */}
+        {/* Website CTA */}
         <div
           style={{
             display: "flex",
@@ -153,19 +153,6 @@ export const Scene7Outro: React.FC = () => {
             translate: `0px ${interpolate(pillProg, [0, 1], [22, 0])}px`,
           }}
         >
-          <div
-            style={{
-              padding: "16px 34px",
-              borderRadius: 999,
-              backgroundColor: COLORS.pinkPill,
-              border: `1.5px solid ${COLORS.borderPink}`,
-              color: COLORS.pinkDark,
-              fontSize: 24,
-              fontWeight: 800,
-            }}
-          >
-            IUH 18ATT · TD26-AQSHVD
-          </div>
           <div
             style={{
               padding: "16px 34px",
@@ -180,17 +167,6 @@ export const Scene7Outro: React.FC = () => {
           </div>
         </div>
 
-        <div
-          style={{
-            fontSize: 22,
-            fontWeight: 600,
-            color: COLORS.muted,
-            marginTop: 10,
-            opacity: interpolate(pillProg, [0, 1], [0, 1]),
-          }}
-        >
-          MoMo TechDay 2026 · Chủ đề Anti-Scam
-        </div>
       </div>
 
       <SubtitleBar
@@ -199,11 +175,6 @@ export const Scene7Outro: React.FC = () => {
             start: 8,
             end: 180,
             text: "KinShield — Giữ bình tĩnh cho cha mẹ, giữ an tâm cho con cái.",
-          },
-          {
-            start: 181,
-            end: 345,
-            text: "Hẹn gặp bạn tại MoMo TechDay 2026!",
           },
         ]}
       />
