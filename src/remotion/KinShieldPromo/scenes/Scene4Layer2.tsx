@@ -21,13 +21,7 @@ const CALL_STEPS = [
     at: 48,
   },
   {
-    step: "2. Hù dọa & Cô lập",
-    quote: "“Tuyệt đối giữ bí mật, không được kể với con cái!”",
-    score: "62đ",
-    at: 130,
-  },
-  {
-    step: "3. Ép chuyển tiền ngay",
+    step: "2. Đe dọa, ép chuyển tiền",
     quote: "“Chuyển ngay 20 triệu để chứng minh trong sạch!”",
     score: "92đ",
     at: 215,
@@ -39,7 +33,7 @@ export const Scene4Layer2: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  // Climbing risk score: 0 -> 35 -> 62 -> 92
+  // Climbing risk score: 0 -> 35 -> 92
   const riskScore = Math.round(
     interpolate(frame, [20, 90, 175, 255], [12, 35, 62, 92], {
       extrapolateLeft: "clamp",
@@ -48,7 +42,7 @@ export const Scene4Layer2: React.FC = () => {
     }),
   );
   const triggered = frame >= 245;
-  const speaking = frame >= 332 && frame <= 525;
+  const speaking = frame >= 332 && frame <= 519;
 
   const triggerProg = spring({
     frame: Math.max(0, frame - 245),
@@ -408,7 +402,7 @@ export const Scene4Layer2: React.FC = () => {
           },
           {
             start: 332,
-            end: 530,
+            end: 520,
             text: "🔊 KinShield Voice AI: “Cô chú dừng lại ngay! Đây là dấu hiệu lừa đảo, tuyệt đối không chuyển tiền!”",
           },
         ]}
