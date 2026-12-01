@@ -22,35 +22,35 @@ export const Scene5Layer3: React.FC = () => {
   // 75-150: Signal pulse travels from Parent phone -> Child phone
   // 150-260: Child phone shows CHẶN NGAY / DUYỆT while 180s counts down
   // 265: Child taps CHẶN NGAY -> both phones flip to SAVED / BLOCKED!
-  const held = frame >= 50;
-  const childReceived = frame >= 135;
-  const blocked = frame >= 270;
+  const held = frame >= 42;
+  const childReceived = frame >= 112;
+  const blocked = frame >= 224;
 
   const secRemaining = blocked
     ? 172
-    : Math.max(172, 180 - Math.floor(Math.max(0, frame - 50) / 28));
+    : Math.max(172, 180 - Math.floor(Math.max(0, frame - 42) / 24));
 
-  // Signal dot progress across center bridge (frames 75 -> 145)
-  const pulseX = interpolate(frame, [75, 145], [0, 100], {
+  // Signal dot progress across center bridge (frames 62 -> 120)
+  const pulseX = interpolate(frame, [62, 120], [0, 100], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.inOut(Easing.cubic),
   });
 
-  // Tap ripple on CHẶN NGAY button at frame 258-275
-  const tapScale = interpolate(frame, [256, 266, 274], [1, 0.92, 1], {
+  // Tap ripple on CHẶN NGAY button at frame 210-228
+  const tapScale = interpolate(frame, [210, 220, 228], [1, 0.92, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
   const savedProg = spring({
-    frame: Math.max(0, frame - 270),
+    frame: Math.max(0, frame - 224),
     fps,
     config: { damping: 14, stiffness: 170 },
   });
 
   const childCardProg = spring({
-    frame: Math.max(0, frame - 135),
+    frame: Math.max(0, frame - 112),
     fps,
     config: { damping: 16, stiffness: 160 },
   });
@@ -73,10 +73,10 @@ export const Scene5Layer3: React.FC = () => {
       <Sequence from={6}>
         <Audio src={staticFile("audio/scene5_layer3.mp3")} volume={1} />
       </Sequence>
-      <Sequence from={50}>
+      <Sequence from={42}>
         <Audio src={staticFile("audio/sfx_alert.wav")} volume={0.35} />
       </Sequence>
-      <Sequence from={270}>
+      <Sequence from={224}>
         <Audio src={staticFile("audio/sfx_safe.wav")} volume={0.5} />
       </Sequence>
 
@@ -543,12 +543,12 @@ export const Scene5Layer3: React.FC = () => {
         lines={[
           {
             start: 8,
-            end: 235,
+            end: 195,
             text: "Chốt chặn cuối cùng — Lớp 3: Đồng duyệt Gia đình 180 giây. Tiền được giữ cứng trên Server để con chặn chỉ 1 chạm.",
           },
           {
-            start: 236,
-            end: 449,
+            start: 196,
+            end: 380,
             text: "Nếu quá 3 phút con bận hay mất mạng, hệ thống mặc định tự động hủy an toàn (Fail-Safe).",
           },
         ]}

@@ -37,11 +37,11 @@ export const TRANSITION_FRAMES = 15;
 export const SCENE_DURATIONS = {
   scene1Hook: 90,
   scene2Intro: 75,
-  scene3Layer1: 465,
-  scene4Layer2: 525,
-  scene5Layer3: 450,
+  scene3Layer1: 390,
+  scene4Layer2: 435,
+  scene5Layer3: 385,
   scene6MoMo: 60,
-  scene7Outro: 180,
+  scene7Outro: 275,
 } as const;
 
 export const PROMO_TOTAL_FRAMES =

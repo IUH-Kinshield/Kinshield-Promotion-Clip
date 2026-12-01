@@ -72,7 +72,7 @@ export const Scene7Outro: React.FC = () => {
         }}
       />
 
-      <Sequence from={6} durationInFrames={174}>
+      <Sequence from={6}>
         <Audio src={staticFile("audio/scene7_outro.mp3")} volume={1} />
       </Sequence>
       <Sequence from={18}>
@@ -173,8 +173,13 @@ export const Scene7Outro: React.FC = () => {
         lines={[
           {
             start: 8,
-            end: 180,
+            end: 148,
             text: "KinShield — Giữ bình tĩnh cho cha mẹ, giữ an tâm cho con cái.",
+          },
+          {
+            start: 149,
+            end: 270,
+            text: "Hẹn gặp bạn tại MoMo TechDay 2026!",
           },
         ]}
       />

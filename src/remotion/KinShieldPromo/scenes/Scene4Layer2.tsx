@@ -18,13 +18,13 @@ const CALL_STEPS = [
     step: "1. Giả danh uy tín",
     quote: "“Tôi là Công an quận, bác dính đường dây rửa tiền...”",
     score: "35đ",
-    at: 48,
+    at: 38,
   },
   {
     step: "2. Đe dọa, ép chuyển tiền",
     quote: "“Chuyển ngay 20 triệu để chứng minh trong sạch!”",
     score: "92đ",
-    at: 215,
+    at: 175,
     critical: true,
   },
 ];
@@ -35,23 +35,23 @@ export const Scene4Layer2: React.FC = () => {
 
   // Climbing risk score: 0 -> 35 -> 92
   const riskScore = Math.round(
-    interpolate(frame, [20, 90, 175, 255], [12, 35, 62, 92], {
+    interpolate(frame, [16, 75, 145, 208], [12, 35, 62, 92], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
       easing: Easing.inOut(Easing.cubic),
     }),
   );
-  const triggered = frame >= 245;
-  const speaking = frame >= 332 && frame <= 519;
+  const triggered = frame >= 200;
+  const speaking = frame >= 272 && frame <= 428;
 
   const triggerProg = spring({
-    frame: Math.max(0, frame - 245),
+    frame: Math.max(0, frame - 200),
     fps,
     config: { damping: 14, stiffness: 170 },
   });
 
   const sosProg = spring({
-    frame: Math.max(0, frame - 355),
+    frame: Math.max(0, frame - 292),
     fps,
     config: { damping: 16, stiffness: 160 },
   });
@@ -66,14 +66,14 @@ export const Scene4Layer2: React.FC = () => {
     >
       <TopBrandBar />
 
-      {/* Narrator first (6 -> 323), alert ping at 245, then REAL In-App Voice AI speaks (332 -> 520)! */}
+      {/* Narrator first (6 -> 267), alert ping at 200, then REAL In-App Voice AI speaks (272 -> 425)! */}
       <Sequence from={6}>
         <Audio src={staticFile("audio/scene4_layer2.mp3")} volume={1} />
       </Sequence>
-      <Sequence from={245}>
+      <Sequence from={200}>
         <Audio src={staticFile("audio/sfx_alert.wav")} volume={0.45} />
       </Sequence>
-      <Sequence from={332}>
+      <Sequence from={272}>
         <Audio src={staticFile("audio/scene4_alert.mp3")} volume={1} />
       </Sequence>
 
@@ -397,12 +397,12 @@ export const Scene4Layer2: React.FC = () => {
         lines={[
           {
             start: 8,
-            end: 325,
+            end: 268,
             text: "Lớp 2: Voice AI — Khi cuộc gọi hù dọa vượt mốc 75 điểm, loa máy cha mẹ lập tức cất giọng nhắc dừng lại.",
           },
           {
-            start: 332,
-            end: 520,
+            start: 272,
+            end: 430,
             text: "🔊 KinShield Voice AI: “Cô chú dừng lại ngay! Đây là dấu hiệu lừa đảo, tuyệt đối không chuyển tiền!”",
           },
         ]}

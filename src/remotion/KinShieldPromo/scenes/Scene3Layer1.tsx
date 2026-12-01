@@ -23,16 +23,16 @@ export const Scene3Layer1: React.FC = () => {
     config: { damping: 18, stiffness: 150 },
   });
 
-  // Scanning beam runs from frame 130 to 230
-  const scanActive = frame >= 120 && frame <= 238;
-  const scanY = interpolate(frame, [120, 178, 238], [0, 260, 0], {
+  // Scanning beam runs from frame 96 to 194
+  const scanActive = frame >= 96 && frame <= 194;
+  const scanY = interpolate(frame, [96, 145, 194], [0, 260, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
-  // Red Alert pops in at frame 242
+  // Red Alert pops in at frame 198
   const alertProg = spring({
-    frame: Math.max(0, frame - 242),
+    frame: Math.max(0, frame - 198),
     fps,
     config: { damping: 14, stiffness: 180 },
   });
@@ -50,7 +50,7 @@ export const Scene3Layer1: React.FC = () => {
       <Sequence from={6}>
         <Audio src={staticFile("audio/scene3_layer1.mp3")} volume={1} />
       </Sequence>
-      <Sequence from={242}>
+      <Sequence from={198}>
         <Audio src={staticFile("audio/sfx_alert.wav")} volume={0.42} />
       </Sequence>
 
@@ -193,7 +193,7 @@ export const Scene3Layer1: React.FC = () => {
                   position: "relative",
                   borderRadius: 22,
                   overflow: "hidden",
-                  border: `2px solid ${frame >= 242 ? COLORS.red : COLORS.pink}`,
+                  border: `2px solid ${frame >= 198 ? COLORS.red : COLORS.pink}`,
                   height: 290,
                   backgroundColor: COLORS.white,
                 }}
@@ -240,7 +240,7 @@ export const Scene3Layer1: React.FC = () => {
                 )}
 
                 {/* ELA Detection Tag */}
-                {frame >= 242 && (
+                {frame >= 198 && (
                   <div
                     style={{
                       position: "absolute",
@@ -300,12 +300,12 @@ export const Scene3Layer1: React.FC = () => {
         lines={[
           {
             start: 8,
-            end: 235,
+            end: 195,
             text: "Lớp 1: X-Ray & ChatGuard — Lọc tin nhắn Zalo, SMS ngay trên máy trong 50ms,",
           },
           {
-            start: 236,
-            end: 465,
+            start: 196,
+            end: 385,
             text: "soi ảnh hóa đơn giả và mã VietQR dưới 2 giây mà vẫn giữ trọn riêng tư gia đình.",
           },
         ]}
