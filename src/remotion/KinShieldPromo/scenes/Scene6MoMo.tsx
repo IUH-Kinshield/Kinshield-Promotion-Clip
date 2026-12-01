@@ -41,7 +41,7 @@ const NODES = [
 
 const PROOFS = [
   { value: "www.kinshield.click", label: "Đã triển khai Live Production" },
-  { value: "168+ Tests", label: "PASS 100% · CI/CD Tự động" },
+  { value: "95% Benchmark", label: "100 ca thực tế · 100% Ảnh & Cuộc gọi" },
   { value: "10M+ Gia đình", label: "Sẵn sàng mở rộng qua B2B2C MoMo" },
 ];
 
